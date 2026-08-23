@@ -1,8 +1,9 @@
 const STEPS = [
-  { id: "lectio", label: "Lectio", latin: "Read" },
-  { id: "meditatio", label: "Meditatio", latin: "Meditate" },
-  { id: "oratio", label: "Oratio", latin: "Pray" },
-  { id: "contemplatio", label: "Contemplatio", latin: "Contemplate" },
+  { id: "lectio", label: "Lectio", latin: "Pick", icon: "🍇" },
+  { id: "meditatio", label: "Meditatio", latin: "Press", icon: "🍇" },
+  { id: "oratio", label: "Oratio", latin: "Ferment", icon: "🍷" },
+  { id: "contemplatio", label: "Contemplatio", latin: "Taste", icon: "🍷" },
+  { id: "resolutio", label: "Resolutio", latin: "Bottle", icon: "🍾" },
 ];
 
 export default function StepNav({ currentStep, completedSteps, onSelect }) {
@@ -15,16 +16,16 @@ export default function StepNav({ currentStep, completedSteps, onSelect }) {
           <button
             key={step.id}
             onClick={() => onSelect(step.id)}
-            className={`group flex flex-col items-center px-3 md:px-5 py-2 rounded-xl transition-all text-center ${
+            className={`group flex flex-col items-center px-3 md:px-4 py-2 rounded-xl transition-all text-center ${
               isActive
-                ? "bg-amber-700 text-amber-50 shadow-md"
+                ? "bg-purple-800 text-purple-50 shadow-md"
                 : isDone
-                ? "bg-amber-100 text-amber-800 hover:bg-amber-200"
+                ? "bg-purple-100 text-purple-800 hover:bg-purple-200"
                 : "text-stone-400 hover:text-stone-600 hover:bg-stone-100"
             }`}
           >
             <span className="flex items-center gap-1.5 text-xs md:text-sm font-medium tracking-wide">
-              {isDone && !isActive && (
+              {isDone && !isActive ? (
                 <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
                   <path
                     fillRule="evenodd"
@@ -32,12 +33,14 @@ export default function StepNav({ currentStep, completedSteps, onSelect }) {
                     clipRule="evenodd"
                   />
                 </svg>
+              ) : (
+                <span aria-hidden="true">{step.icon}</span>
               )}
               <span className="hidden md:inline">{i + 1}.</span> {step.label}
             </span>
             <span
               className={`text-[10px] tracking-widest mt-0.5 ${
-                isActive ? "text-amber-200" : "text-stone-400"
+                isActive ? "text-purple-200" : "text-stone-400"
               }`}
             >
               {step.latin}

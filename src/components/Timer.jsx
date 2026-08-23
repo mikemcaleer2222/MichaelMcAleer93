@@ -33,7 +33,7 @@ export default function Timer({ seconds, onFinish }) {
             strokeLinecap="round"
             strokeDasharray={CIRCUMFERENCE}
             strokeDashoffset={strokeDashoffset}
-            className="text-amber-700 transition-all duration-1000"
+            className="text-purple-800 transition-all duration-1000"
           />
         </svg>
         <span className="absolute inset-0 flex items-center justify-center text-2xl font-light tracking-widest text-stone-700">
@@ -45,7 +45,7 @@ export default function Timer({ seconds, onFinish }) {
         {!running ? (
           <button
             onClick={start}
-            className="px-5 py-2 rounded-full bg-amber-700 text-amber-50 text-sm tracking-wider hover:bg-amber-800 transition-colors"
+            className="px-5 py-2 rounded-full bg-purple-800 text-purple-50 text-sm tracking-wider hover:bg-purple-900 transition-colors"
           >
             {progress === 0 ? "Begin" : "Resume"}
           </button>
@@ -66,7 +66,7 @@ export default function Timer({ seconds, onFinish }) {
       </div>
 
       {finished && (
-        <p className="text-sm text-amber-700 italic animate-pulse">
+        <p className="text-sm text-purple-800 italic animate-pulse">
           Time complete — rest in the silence.
         </p>
       )}
